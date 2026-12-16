@@ -86,6 +86,9 @@ platforms:
     - id: "weibo"
       name: "微博"
       expected_domain: "weibo.com"
+    - id: "zhihu"
+      name: "知乎"
+      expected_domain: "zhihu.com"
 
 
 
@@ -408,11 +411,11 @@ ai:
   # 完整列表: https://docs.litellm.ai/docs/providers
   # 如果你对于看英文文档比较头疼，那么可以点击页面右下角的 【Ask AI】 ,用中文询问怎么配置
 
-  model: "deepseek/deepseek-v4-flash"
+  model: "openai/Qwen/Qwen3-8B"     # 硅基流动免费模型（经 OpenAI 兼容接口接入）
 
   api_key: ""                       # API Key（由 GitHub Secrets 的 AI_API_KEY 提供，不写进仓库）
   
-  api_base: ""                      # 自定义 API 地址（可选，绝大多数情况留空即可）
+  api_base: "https://api.siliconflow.cn/v1"                      # 硅基流动（SiliconFlow）OpenAI 兼容接口
                                     #
                                     # ❓ 什么时候需要填？
                                     #    当你使用的 AI 服务商不在上方支持列表中时。

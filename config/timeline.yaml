@@ -474,18 +474,11 @@ custom:
       push: false
 
     morning_brief:
-      name: "上午速览"
-      start: "09:50"               # 对应 Actions 10:00（UTC 02:00），GitHub 定时常有延迟
-      end: "11:10"
+      name: "早报"
+      start: "06:50"               # 对应 Actions 07:00（UTC 23:00），留出 GitHub 定时延迟
+      end: "08:30"
       push: true
       report_mode: "daily"         # 当日汇总
-
-    evening_brief:
-      name: "下午速览"
-      start: "16:50"               # 对应 Actions 17:00（UTC 09:00）
-      end: "18:30"
-      push: true
-      report_mode: "incremental"   # 只推上午那次之后新出现的内容，不重复
 
 
   # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -496,10 +489,10 @@ custom:
   # 然后在第 3 步的 week_map 中分配给不同的星期。
   # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   day_plans:
-    workday:                       # 每天同一套：上午速览 + 下午速览
-      periods: ["deep_quiet", "morning_brief", "evening_brief"]
+    workday:                       # 每天一次：早报
+      periods: ["deep_quiet", "morning_brief"]
     weekend:
-      periods: ["deep_quiet", "morning_brief", "evening_brief"]
+      periods: ["deep_quiet", "morning_brief"]
 
 
   # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
