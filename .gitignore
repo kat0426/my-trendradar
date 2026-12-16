@@ -1,0 +1,23 @@
+# 运行环境
+.venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.pyc
+*.pyo
+
+# 本机日志与临时文件
+logs/
+*.log
+
+# 密钥
+.env
+docker/.env
+
+# 抓取数据（由 GitHub Actions 用 git add -f 回写，本地不追踪）
+output/
+
+# 本机 Windows 启动脚本
+scripts/
+看新闻.bat
+刷新新闻.bat
