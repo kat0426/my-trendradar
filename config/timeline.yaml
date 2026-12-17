@@ -475,10 +475,10 @@ custom:
 
     morning_brief:
       name: "早报"
-      start: "06:50"               # 对应 Actions 07:00（UTC 23:00），留出 GitHub 定时延迟
-      end: "08:30"
+      start: "06:50"               # 对应 Actions 07:00/08:00/09:00 三次触发，留出定时延迟
+      end: "10:00"
       push: true
-      report_mode: "daily"         # 当日汇总
+      report_mode: "daily"         # 当日汇总（窗口内只推一次，后面两次自动跳过）
 
 
   # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

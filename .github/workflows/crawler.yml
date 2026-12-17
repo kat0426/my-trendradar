@@ -35,9 +35,10 @@ on:
     #   "15 * * * *"     → 每小时第15分钟 / minute 15 every hour
     #   "30 0-14 * * *"  → 北京时间 8:00-22:00 每小时第30分钟 / Beijing 8am-10pm
     #
-    # 每天北京时间 07:00 跑一次（GitHub Actions 用 UTC：前一日 23:00）
-    # GitHub 的定时任务常有 5~15 分钟延迟，config/timeline.yaml 的时段已放宽到 06:50-08:30
-    - cron: "0 23 * * *"
+    # 北京时间 07:00 / 08:00 / 09:00 各排一次（GitHub Actions 用 UTC：23:00 / 00:00 / 01:00）
+    # 原因：GitHub 的 schedule 定时任务近期经常延迟数小时甚至直接不触发，多排两次兜底；
+    # config/timeline.yaml 的"早报"窗口是 06:50-10:00，窗口内只推一次（once.push），不会重复打扰。
+    - cron: "0 23,0,1 * * *"
 
   workflow_dispatch:
 
@@ -146,7 +147,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -f output index.html
+          # 只提交状态数据 + 最新报告，不提交按小时的历史报告，避免仓库膨胀
+          git add -A -f output/news output/meta output/rss output/html/latest index.html
           if git diff --cached --quiet; then
             echo "无数据变更"
           else
