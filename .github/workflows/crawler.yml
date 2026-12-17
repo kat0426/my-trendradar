@@ -137,6 +137,10 @@ jobs:
           GITHUB_ACTIONS: true
         run: uv run python -m trendradar
 
+      - name: Build daily digest
+        if: success()
+        run: uv run python tools/make_digest.py
+
       # --------------------------------------------------------------------------------
       # 💾 数据回写仓库
       # 没有配远程存储时（S3/R2），用仓库本身当"云盘"：把抓到的数据和报告提交回去，
@@ -149,7 +153,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # 只提交状态数据 + 最新报告，不提交按小时的历史报告，避免仓库膨胀
           # 只列必定存在的路径（RSS 已关闭，output/rss 可能不存在，会导致 git add 报错）
-          git add -A -f output/news output/html/latest index.html
+          git add -A -f output/news output/html/latest index.html digest
           if git diff --cached --quiet; then
             echo "无数据变更"
           else
